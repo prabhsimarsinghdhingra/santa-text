@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎅%3C/text%3E%3C/svg%3E"><meta property="og:title" content="Santa Text: Secret Santa by text"><meta property="og:description" content="No app, no signup. Draw names, share wishlists, ask anonymous questions."><meta name="twitter:card" content="summary"><meta name="theme-color" content="#1b0a16"><title>Santa Text · Secret Santa over iMessage</title><meta name="description" content="Run a Secret Santa entirely by text. No app, no signup."></head><body><main>
+<div class="float" style="font-size:2.6rem">🎄🎅🎁</div>
+<h1>Secret Santa,<br><em>one text away.</em></h1>
+<p class="lead">No app. No signup. Text our number, share a code, and Santa Text draws names, shares wishlists and lets you ask your giftee questions <b>anonymously</b>.</p>
+<div id="cta"></div><p id="countdown" class="pill"></p>
+<div class="stats"><div><b id="s1">0</b>groups</div><div><b id="s2">0</b>people</div><div><b id="s3">0</b>draws done</div></div>
+<div class="grid"><div class="card fade"><h3>💬 Try it right now</h3><p style="margin:0;color:var(--mut)">A simulated phone. Open a 2nd tab to be a 2nd person.</p><div id="chat"></div><div class="chips" id="chips"></div>
+<form class="row" id="f"><input id="t" placeholder="Text Santa… try HELP" autocomplete="off"><button class="btn" style="margin:0">Send</button></form></div>
+<div class="card fade"><h3>✨ Why you'll love it</h3><ul><li>Works over iMessage, RCS and SMS</li><li>Fair draw: nobody gets themselves</li><li>Anonymous ASK / REPLY with your giftee</li><li>Wishlists update live for your Santa</li><li>Organizer controls the draw</li></ul><a class="btn g" href="how.html">See how it works</a></div></div>
+<script>
+const id=localStorage.sid||(localStorage.sid=Math.random().toString(36).slice(2,12)),chat=document.getElementById('chat');
+const add=(t,c)=>{const d=document.createElement('div');d.className='b '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9};
+async function send(text){add(text,'me');await fetch('/api/sim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,text})});poll()}
+async function poll(){const r=await(await fetch('/api/sim?id='+id)).json();r.msgs.forEach(m=>add(m.text,'bot'))}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('t');if(i.value.trim())send(i.value.trim());i.value=''};
+['HELP','NAME Alex','NEW Family Swap','WISH books and tea','WHO'].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.type='button';b.onclick=()=>send(x);chips.appendChild(b)});
+setInterval(poll,2500);add("Hi! I'm Santa Text 🎅 Send HELP to begin.",'bot');
+fetch('/api/stats').then(r=>r.json()).then(s=>{santa.fmtStats(s);cta.innerHTML=(s.sms?'<a class="btn" href="sms:'+s.sms+'&body=SANTA">💬 Text '+(s.number||s.sms)+'</a>':'')+'<a class="btn g" href="group.html">Find my group</a>'});
+</script></main><script src="snow.js"></script><script src="site.js"></script></body></html>

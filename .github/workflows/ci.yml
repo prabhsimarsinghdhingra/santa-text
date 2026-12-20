@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --check server.js && node --check bot.js && node --check linq.js && node --check store.js
+      - run: npm test
+      - name: Block committed secrets
+        run: |
+          if grep -rIn --exclude-dir=.git --exclude-dir=node_modules --exclude=ci.yml -E "linq_[A-Za-z0-9]{20,}" .; then
+            echo "Linq token found in repo!"; exit 1; fi

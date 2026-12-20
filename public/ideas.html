@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎅%3C/text%3E%3C/svg%3E"><meta property="og:title" content="Santa Text: Secret Santa by text"><meta property="og:description" content="No app, no signup. Draw names, share wishlists, ask anonymous questions."><meta name="twitter:card" content="summary"><meta name="theme-color" content="#1b0a16"><title>Gift ideas · Santa Text</title></head><body><main>
+<h1>Gift <em>ideas</em></h1><p class="lead">Stuck? Set a budget and get ideas.</p>
+<div class="row" style="max-width:380px"><input id="b" type="number" value="500" min="0"><select id="cur" class="btn" style="margin:0"><option>₹</option><option>$</option><option>€</option></select></div>
+<div class="grid" id="g"></div>
+<script>
+const I=[['📚','Book lover','Paperback + bookmark + chai sachets',.6],['☕','Cozy corner','Mug, tea mix, wool socks',.5],['🍫','Sweet tooth','Dark chocolate box, cookies',.4],['🕯️','Calm vibes','Scented candle, mini diffuser',.7],['🎮','Gamer','Controller grips, desk mat',1.2],['🌱','Green thumb','Succulent, painted pot',.6],['🧣','Warm & fuzzy','Scarf, beanie, gloves',.9],['🎨','Creative','Sketchbook, gel pens set',.5]];
+function r(){const b=+document.getElementById('b').value,c=document.getElementById('cur').value;document.getElementById('g').innerHTML=I.map(([e,t,d,m])=>'<div class="card fade in"><div class="float" style="font-size:2.4rem">'+e+'</div><h3>'+t+'</h3><p>'+d+'</p><span class="pill">~ '+c+Math.round(b*m)+'</span></div>').join('')}
+document.getElementById('b').oninput=document.getElementById('cur').onchange=r;r();
+</script></main><script src="snow.js"></script><script src="site.js"></script></body></html>

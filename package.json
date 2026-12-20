@@ -1,0 +1,17 @@
+{
+  "name": "santa-text",
+  "version": "1.0.0",
+  "description": "Secret Santa that runs entirely over iMessage/SMS (Linq). Merry Shipmas 2026.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js && node test-ai.js && node test-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
